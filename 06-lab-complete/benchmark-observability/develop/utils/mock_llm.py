@@ -81,6 +81,12 @@ KNOWLEDGE_BASE: list[tuple[list[str], str]] = [
     (["stateless", "redis", "session"],
      "Stateless nghĩa là instance không giữ state trong memory; session được lưu ở Redis. "
      "Nhờ vậy có thể scale ngang nhiều instance sau load balancer."),
+    (["jwt", "api key"],
+     "JWT là token có chữ ký, có thể mang thông tin xác thực và thường có thời hạn hết hạn. "
+     "API key thường là khóa tĩnh để nhận diện ứng dụng; cần bảo vệ, luân chuyển và thu hồi khi lộ."),
+    (["kubernetes", "hpa"],
+     "Kubernetes HPA tự scale số pod dựa trên CPU, memory hoặc custom metrics như request rate "
+     "và độ dài hàng đợi; cần khai báo resource requests và metrics phù hợp."),
     (["load balancer", "nginx", "round-robin"],
      "Load balancer như Nginx phân phối request tới nhiều instance theo round-robin, "
      "và bỏ qua instance không healthy."),

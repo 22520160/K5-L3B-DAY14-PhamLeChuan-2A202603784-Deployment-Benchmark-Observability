@@ -1,0 +1,26 @@
+{
+  "target": "http://host.docker.internal:8002",
+  "concurrency": 20,
+  "total_requests": 1000,
+  "duration_s": 14.9,
+  "rps": 67.13,
+  "error_rate": 0.0,
+  "status_codes": {
+    "200": 1000
+  },
+  "latency_ms": {
+    "min": 156.1,
+    "avg": 277.1,
+    "p50": 217.0,
+    "p90": 272.1,
+    "p95": 381.3,
+    "p99": 1737.9,
+    "max": 1864.8
+  },
+  "total_cost_usd": 0.033787,
+  "slo": {
+    "p95_ms": 500,
+    "error_rate": 0.02,
+    "passed": true
+  }
+}

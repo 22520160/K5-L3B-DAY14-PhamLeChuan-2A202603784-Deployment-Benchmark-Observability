@@ -1,14 +1,28 @@
-"""
-Rate limiting (tiêu chí 7).
+"""Redis backed sliding-window rate limiter shared by workers and instances."""
+import time
 
-Yêu cầu:
-  • Mỗi API key tối đa RATE_LIMIT_PER_MINUTE request trong 60 giây (sliding window)
-  • Vượt giới hạn → HTTP 429, nên kèm header Retry-After
-  • State lưu trong Redis để mọi worker / instance dùng chung và vẫn còn sau khi
-    restart agent (script chấm sẽ restart agent để kiểm tra)
-"""
+import redis
+from fastapi import HTTPException
+
+from app.config import settings
+from app.redis_client import r
 
 
 def check_rate_limit(key: str) -> None:
-    # TODO: gợi ý dùng Redis sorted set: ZREMRANGEBYSCORE → ZCARD → ZADD → EXPIRE
-    raise NotImplementedError("TODO: check_rate_limit")
+    now = time.time()
+    window_start = now - 60
+    redis_key = f"rate:{key}"
+    # Keep the remove/count/add sequence atomic when several workers receive requests together.
+    script = r.register_script(
+        "local k=KEYS[1]; local now=tonumber(ARGV[1]); local start=tonumber(ARGV[2]); "
+        "local limit=tonumber(ARGV[3]); redis.call('ZREMRANGEBYSCORE',k,'-inf',start); "
+        "local count=redis.call('ZCARD',k); if count >= limit then return 0 end; "
+        "redis.call('ZADD',k,now,ARGV[4]); redis.call('EXPIRE',k,61); return 1"
+    )
+    try:
+        allowed = script(keys=[redis_key], args=[now, window_start,
+                            settings.rate_limit_per_minute, f"{now}:{time.time_ns()}"])
+    except redis.RedisError as exc:
+        raise HTTPException(status_code=503, detail="Rate limiter unavailable") from exc
+    if not allowed:
+        raise HTTPException(status_code=429, detail="Rate limit exceeded", headers={"Retry-After": "60"})

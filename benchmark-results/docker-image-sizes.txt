@@ -1,0 +1,16 @@
+Part 2 Docker image comparison
+Environment: Docker Desktop Linux/amd64
+Build commands:
+  docker build -f 02-docker/develop/Dockerfile -t agent-develop .
+  docker build -f 02-docker/production/Dockerfile -t agent-production .
+Measurement command:
+  docker image inspect agent-develop agent-production --format "{{.RepoTags}} {{.Size}}"
+
+Measured virtual sizes (bytes):
+  [agent-develop:latest] 1667788091
+  [agent-production:latest] 239815382
+
+Converted sizes:
+  agent-develop: 1667.8 MB (1590.5 MiB)
+  agent-production: 239.8 MB (228.7 MiB)
+  production reduction vs develop: 85.62%

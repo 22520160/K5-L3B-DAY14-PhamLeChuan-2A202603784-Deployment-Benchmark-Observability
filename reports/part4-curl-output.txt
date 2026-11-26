@@ -1,0 +1,168 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261126215345
+Username: DESKTOP-L5KO1DS\DELL
+RunAs User: DESKTOP-L5KO1DS\DELL
+Configuration Name: 
+Machine: DESKTOP-L5KO1DS (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\04-api-gateway\capture_part4_cloud.ps1
+Process ID: 19836
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+=== 401: POST /ask without API key ===
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Date: Thu, 26 Nov 2026 14:53:46 GMT
+Server: railway-hikari
+x-railway-request-id: pdwrIwInSf6pqweH0_TJvA
+Content-Length: 39
+x-hikari-trace: sin1.hs0s
+x-railway-edge: sin1
+Connection: keep-alive
+
+{"detail":"Invalid or missing API key"}
+=== 200: POST /ask with valid API key ===
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Thu, 26 Nov 2026 14:53:47 GMT
+Server: railway-hikari
+x-railway-request-id: 78RZrq16TVOzwD-j9fVATg
+Content-Length: 145
+x-hikari-trace: sin1.98a6
+x-railway-edge: sin1
+Connection: keep-alive
+
+{"question":"Hello","answer":"Đây là câu trả lời từ AI agent (mock). Trong production, đây sẽ là response từ OpenAI/Anthropic."}
+=== Repeat valid requests until rate limit returns 429 ===
+Request 1
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Thu, 26 Nov 2026 14:53:47 GMT
+Server: railway-hikari
+x-railway-request-id: 9SmxVN_-QRaWUvbcnPRhug
+Content-Length: 114
+x-hikari-trace: sin1.98a6
+x-railway-edge: sin1
+Connection: keep-alive
+
+{"question":"Hello","answer":"Agent đang hoạt động tốt! (mock response) Hỏi thêm câu hỏi đi nhé."}
+Request 2
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Thu, 26 Nov 2026 14:53:48 GMT
+Server: railway-hikari
+x-railway-request-id: AF55AqiOSTu0P9ZACYBc-A
+Content-Length: 145
+x-hikari-trace: sin1.98a6
+x-railway-edge: sin1
+Connection: keep-alive
+
+{"question":"Hello","answer":"Đây là câu trả lời từ AI agent (mock). Trong production, đây sẽ là response từ OpenAI/Anthropic."}
+Request 3
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Thu, 26 Nov 2026 14:53:48 GMT
+Server: railway-hikari
+x-railway-request-id: aRGYKddZTIO395-X0_TJvA
+Content-Length: 122
+x-hikari-trace: sin1.hs0s
+x-railway-edge: sin1
+Connection: keep-alive
+
+{"question":"Hello","answer":"Tôi là AI agent được deploy lên cloud. Câu hỏi của bạn đã được nhận."}
+Request 4
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Thu, 26 Nov 2026 14:53:49 GMT
+Server: railway-hikari
+x-railway-request-id: hmONDFfuRj6LPiaojq4OvQ
+Content-Length: 114
+x-hikari-trace: sin1.nzn2
+x-railway-edge: sin1
+Connection: keep-alive
+
+{"question":"Hello","answer":"Agent đang hoạt động tốt! (mock response) Hỏi thêm câu hỏi đi nhé."}
+Request 5
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Thu, 26 Nov 2026 14:53:49 GMT
+Server: railway-hikari
+x-railway-request-id: 8G-v7t6bTJKnkx6e9fVATg
+Content-Length: 122
+x-hikari-trace: sin1.462z
+x-railway-edge: sin1
+Connection: keep-alive
+
+{"question":"Hello","answer":"Tôi là AI agent được deploy lên cloud. Câu hỏi của bạn đã được nhận."}
+Request 6
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Thu, 26 Nov 2026 14:53:50 GMT
+Server: railway-hikari
+x-railway-request-id: PbXnPaClQYazoyyBn6XIxQ
+Content-Length: 114
+x-hikari-trace: sin1.tr00
+x-railway-edge: sin1
+Connection: keep-alive
+
+{"question":"Hello","answer":"Agent đang hoạt động tốt! (mock response) Hỏi thêm câu hỏi đi nhé."}
+Request 7
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Thu, 26 Nov 2026 14:53:50 GMT
+Server: railway-hikari
+x-railway-request-id: joo4hh3fSEyse1kKjq4OvQ
+Content-Length: 114
+x-hikari-trace: sin1.hs0s
+x-railway-edge: sin1
+Connection: keep-alive
+
+{"question":"Hello","answer":"Agent đang hoạt động tốt! (mock response) Hỏi thêm câu hỏi đi nhé."}
+Request 8
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Thu, 26 Nov 2026 14:53:51 GMT
+Server: railway-hikari
+x-railway-request-id: pYeWflLVRsG3DWtq0_TJvA
+Content-Length: 145
+x-hikari-trace: sin1.d1nj
+x-railway-edge: sin1
+Connection: keep-alive
+
+{"question":"Hello","answer":"Đây là câu trả lời từ AI agent (mock). Trong production, đây sẽ là response từ OpenAI/Anthropic."}
+Request 9
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Thu, 26 Nov 2026 14:53:51 GMT
+Server: railway-hikari
+x-railway-request-id: yWiuKQuUTU2BEFRnxtoGcA
+Content-Length: 145
+x-hikari-trace: sin1.98a6
+x-railway-edge: sin1
+Connection: keep-alive
+
+{"question":"Hello","answer":"Đây là câu trả lời từ AI agent (mock). Trong production, đây sẽ là response từ OpenAI/Anthropic."}
+Request 10
+HTTP/1.1 429 Too Many Requests
+Content-Type: application/json
+Date: Thu, 26 Nov 2026 14:53:52 GMT
+retry-after: 60
+Server: railway-hikari
+x-railway-request-id: LsfvgFdaT8eaQWx2lt7tkg
+Content-Length: 32
+x-hikari-trace: sin1.tr00
+x-railway-edge: sin1
+Connection: keep-alive
+
+{"detail":"Rate limit exceeded"}
+**********************
+Windows PowerShell transcript end
+End time: 20261126215352
+**********************
